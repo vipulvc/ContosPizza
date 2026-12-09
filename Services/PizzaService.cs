@@ -28,11 +28,12 @@ public static class PizzaService
             return;
         Pizzas.Remove(pizza);
     }
+    // ✅ Fixed code:
     public static void Update(Pizza pizza)
     {
-        var index = Pizzas.FindIndex(pizza => pizza.Id == pizza.Id);
-        if (index == -1)
-            return;
-        Pizzas[index] = pizza;
+       var index = Pizzas.FindIndex(p => p.Id == pizza.Id);
+       if (index == -1)
+         return;
+       Pizzas[index] = pizza;
     }
 }
